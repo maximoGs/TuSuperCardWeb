@@ -3,7 +3,7 @@
  * TUSUPERCARD - BIBLIOTECA DE ÍCONOS VECTORIALES (SVG)
  * ============================================================================
  * Íconos vectoriales de alta precisión para perfiles profesionales, repositorios,
- * redes sociales y canales de contacto directo.
+ * redes sociales, pagos digitales y canales de contacto directo.
  */
 
 const TECH_ICONS = {
@@ -51,7 +51,7 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Documento / Currículum / Scroll
+  // Documento / Currículum
   scroll: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -62,7 +62,7 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Calendario / Agenda / Hourglass
+  // Calendario / Agenda
   hourglass: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -73,7 +73,7 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Mensajería / Twitter / Feather
+  // Comunidad / X
   feather: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
@@ -81,7 +81,7 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Conectividad / Chat Directo / Wave
+  // Chat Directo
   wave: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -91,7 +91,7 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Wi-Fi / Antena
+  // Wi-Fi / Red
   antenna: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
@@ -101,7 +101,7 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Visual / Diseño / Ojo
+  // Visual / Diseño / Instagram
   eye: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -110,13 +110,37 @@ const TECH_ICONS = {
     </svg>
   `,
 
-  // Pagos / Finanzas / Chalice
+  // Pagos / Finanzas / Alias
   chalice: `
     <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2" y="5" width="20" height="14" rx="2"></rect>
       <line x1="2" y1="10" x2="22" y2="10"></line>
       <circle cx="6" cy="15" r="1" fill="currentColor"></circle>
       <circle cx="10" cy="15" r="1" fill="currentColor"></circle>
+    </svg>
+  `,
+
+  // Contacto / vCard
+  vcard: `
+    <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <circle cx="9" cy="10" r="2.5"></circle>
+      <path d="M5 16c.8-1.8 2.2-2.5 4-2.5s3.2.7 4 2.5"></path>
+      <line x1="15" y1="9" x2="19" y2="9"></line>
+      <line x1="15" y1="13" x2="19" y2="13"></line>
+    </svg>
+  `,
+
+  // Matriz QR
+  qr: `
+    <svg viewBox="0 0 24 24" class="sigil-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="14" width="3" height="3"></rect>
+      <line x1="21" y1="14" x2="21" y2="14.01"></line>
+      <line x1="14" y1="21" x2="21" y2="21"></line>
+      <line x1="21" y1="18" x2="21" y2="21"></line>
     </svg>
   `,
 
@@ -151,13 +175,16 @@ const TECH_ICONS = {
   `
 };
 
-// Alias de retrocompatibilidad
 const SACRED_SIGILS = TECH_ICONS;
 
 function getSigilSVG(sigilName) {
   const key = (sigilName || "compass").toLowerCase();
   return TECH_ICONS[key] || TECH_ICONS.compass;
 }
+
+window.TECH_ICONS = TECH_ICONS;
+window.SACRED_SIGILS = SACRED_SIGILS;
+window.getSigilSVG = getSigilSVG;
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { TECH_ICONS, SACRED_SIGILS, getSigilSVG };

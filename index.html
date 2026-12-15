@@ -2,27 +2,30 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>TuSuperCard · Tarjeta Digital Inteligente y Hub de Conexiones QR</title>
-  <meta name="description" content="Plataforma interactiva moderna para compartir perfiles profesionales, proyectos, canales de contacto y códigos QR con físicas 3D.">
+  <meta name="description" content="Plataforma interactiva en 3D para compartir perfiles profesionales, proyectos, Wi-Fi, alias de pago, contacto vCard (.vcf) y códigos QR instantáneos.">
   <meta name="author" content="Máximo">
   <meta name="theme-color" content="#07090e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Open Graph / Meta Compartir -->
   <meta property="og:title" content="TuSuperCard · Tarjeta Digital Inteligente y QR Hub">
-  <meta property="og:description" content="Explora enlaces profesionales, proyectos y códigos QR directos con físicas interactivas en 3D.">
+  <meta property="og:description" content="Explora enlaces profesionales, proyectos, contacto vCard y códigos QR directos con físicas interactivas en 3D.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TuSuperCard · Tarjeta Digital Inteligente y QR Hub">
-  <meta name="twitter:description" content="Explora enlaces profesionales, proyectos y códigos QR directos con físicas interactivas en 3D.">
+  <meta name="twitter:description" content="Explora enlaces profesionales, proyectos, contacto vCard y códigos QR directos con físicas interactivas en 3D.">
   <meta name="twitter:image" content="assets/og-preview.jpg">
 
-  <!-- Estilos Maestros -->
-  <link rel="stylesheet" href="css/style.css?v=2.0">
-  <link rel="stylesheet" href="css/animations.css?v=2.0">
-
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Estilos Maestros -->
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="stylesheet" href="css/animations.css?v=3.0">
 </head>
 <body data-active-deck="public">
 
@@ -39,72 +42,104 @@
       </div>
 
       <div class="header-controls">
-        <button id="toggle-audio-btn" class="header-btn" title="Activar/Silenciar efectos de sonido">
+        <button type="button" id="quick-search-btn" class="header-btn" title="Buscar tarjeta en todo el Hub (Atajo: / o Ctrl+K)">
+          <span class="icon">🔍</span>
+          <span class="label">Buscar</span>
+        </button>
+        <button type="button" id="toggle-audio-btn" class="header-btn" title="Activar/Silenciar efectos de sonido">
           <span class="icon">🔔</span>
           <span class="label">Sonido</span>
         </button>
-        <button id="open-altar-btn" class="header-btn altar-btn" title="Gestionar y editar tarjetas">
+        <button type="button" id="open-altar-btn" class="header-btn altar-btn" title="Gestionar y personalizar tarjetas">
           <span class="icon">⚙</span>
           <span class="label">Panel de Control</span>
         </button>
       </div>
     </header>
 
-    <!-- Hero / Título Principal -->
+    <!-- Banner Contextual cuando se abre un Enlace Vivo Compartido (#hub=...) -->
+    <div id="guest-hub-banner" class="guest-hub-banner hidden" role="status">
+      <div class="guest-banner-info">
+        <span class="guest-dot">●</span>
+        <span>Explorando la SuperCard compartida de <strong id="guest-owner-label">Contacto</strong></span>
+      </div>
+      <div class="guest-banner-actions">
+        <button type="button" id="guest-clone-btn" class="guest-pill-btn" title="Guardar esta colección como base editable en tu navegador">
+          📥 Usar como Plantilla
+        </button>
+        <button type="button" id="guest-exit-btn" class="guest-pill-btn primary" title="Crear o volver a tu propia SuperCard">
+          ✨ Mi SuperCard
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero / Identidad y Acciones Maestras -->
     <main>
       <section class="oracle-hero-section">
         <div class="oracle-badge">
           <span>●</span> <span id="owner-name-display">Máximo</span> · <span id="oracle-sub-display">Smart Business Cards</span> <span>●</span>
         </div>
-        <h1 class="oracle-main-title">PORTAFOLIO & CONEXIONES DIGITALES</h1>
+        <h1 class="oracle-main-title">PORTAFOLIO &amp; CONEXIONES DIGITALES</h1>
         <p class="oracle-bio" id="oracle-bio-display">
-          Tarjeta de presentación digital interactiva. Selecciona cualquier tarjeta para ver detalles, copiar accesos directos o escanear el código QR al instante con físicas 3D.
+          Tarjeta de presentación digital interactiva. Explorá proyectos, copiá accesos directos, descargá mi contacto (.vcf) o escaneá cualquier código QR al instante.
         </p>
+
+        <!-- Acciones Ejecutivas Rápidas: Pase QR Maestro + Contacto Nativo vCard -->
+        <div class="hero-quick-actions">
+          <button type="button" id="open-hub-qr-btn" class="hero-pill-btn primary" title="Mostrar código QR Maestro y enlace compartible de todo el Hub">
+            <span class="pill-icon">📲</span>
+            <span>QR Maestro · Compartir Hub</span>
+          </button>
+          <button type="button" id="download-vcard-btn" class="hero-pill-btn" title="Guardar contacto completo (.vcf) en la agenda de tu teléfono">
+            <span class="pill-icon">👤</span>
+            <span>Guardar Contacto (.vcf)</span>
+          </button>
+        </div>
       </section>
 
       <!-- Selector de Secciones (Perfil Público vs Contacto Directo) -->
-      <section class="decks-selector-panel">
-        <button class="deck-tab-btn solar active" data-deck="public" title="Ver enlaces públicos y profesionales">
+      <section class="decks-selector-panel" aria-label="Secciones de tarjetas">
+        <button type="button" class="deck-tab-btn solar active" data-deck="public" title="Ver enlaces públicos y profesionales">
           <span class="deck-tab-icon">🌐</span>
           <div class="deck-tab-texts">
             <span class="deck-tab-title">Perfil Público</span>
-            <span class="deck-tab-sub">Portafolio, GitHub & Redes</span>
+            <span class="deck-tab-sub">Portafolio, GitHub &amp; Redes</span>
           </div>
           <span class="deck-tab-count" id="count-public-deck">6 tarjetas</span>
         </button>
 
-        <button class="deck-tab-btn lunar" data-deck="personal" title="Ver enlaces de contacto directo">
+        <button type="button" class="deck-tab-btn lunar" data-deck="personal" title="Ver enlaces de contacto directo">
           <span class="deck-tab-icon">⚡</span>
           <div class="deck-tab-texts">
             <span class="deck-tab-title">Contacto Directo</span>
-            <span class="deck-tab-sub">WhatsApp, Calendly & Accesos</span>
+            <span class="deck-tab-sub">WhatsApp, Alias, Wi-Fi &amp; Mail</span>
           </div>
           <span class="deck-tab-count" id="count-personal-deck">6 tarjetas</span>
         </button>
       </section>
 
-      <!-- Selector de Modo de Vista (Baraja 3D vs Catálogo Cuadrícula) -->
+      <!-- Selector de Modo de Vista (Baraja 3D vs Catálogo Rápido) -->
       <div class="view-mode-bar">
         <div class="view-mode-toggle">
-          <button id="view-deck-btn" class="view-btn active" title="Ver tarjetas apiladas en 3D">
+          <button type="button" id="view-deck-btn" class="view-btn active" title="Ver tarjetas apiladas en 3D">
             <span>🎴</span> Baraja 3D
           </button>
-          <button id="view-grimorio-btn" class="view-btn" title="Ver catálogo completo de tarjetas">
+          <button type="button" id="view-grimorio-btn" class="view-btn" title="Ver catálogo completo y buscador (Atajo: /)">
             <span>▦</span> Catálogo Rápido
           </button>
         </div>
       </div>
 
-      <!-- Escenario 1: Baraja 3D / Abanico -->
+      <!-- Escenario 1: Baraja 3D / Abanico / Carrusel -->
       <section id="deck-stage" aria-label="Tarjetas interactivas en 3D"></section>
 
-      <!-- Escenario 2: Catálogo Completo (Cuadrícula con Buscador y Filtros) -->
+      <!-- Escenario 2: Catálogo Rápido (Cuadrícula con Buscador Transversal y Filtros) -->
       <section id="grimorio-stage" class="hidden" aria-label="Catálogo completo de tarjetas">
         <div class="grimorio-controls-bar">
           <div class="grimorio-search-wrap">
             <span class="search-sigil">🔍</span>
-            <input type="text" id="grimorio-search-input" placeholder="Buscar por título, categoría o enlace..." class="grimorio-search-input" autocomplete="off">
-            <button id="grimorio-clear-btn" class="grimorio-clear-btn" title="Limpiar búsqueda" style="display: none;">✕</button>
+            <input type="text" id="grimorio-search-input" placeholder="Buscar en todo el Hub por título, alias, Wi-Fi o categoría... (/)" class="grimorio-search-input" autocomplete="off">
+            <button type="button" id="grimorio-clear-btn" class="grimorio-clear-btn" title="Limpiar búsqueda" style="display: none;">✕</button>
           </div>
           <div class="grimorio-filter-pills" id="grimorio-category-pills"></div>
         </div>
@@ -125,29 +160,66 @@
   <!-- Modal 1: Vista Detallada de Tarjeta 3D -->
   <div id="card-reveal-stage" aria-modal="true" role="dialog"></div>
 
-  <!-- Modal 2: Panel de Control y Personalización -->
+  <!-- Modal 2: Pase QR Maestro & Enlace Vivo del Hub -->
+  <div id="hub-qr-modal" class="hub-qr-modal-wrap" aria-modal="true" role="dialog" aria-labelledby="hub-qr-modal-title">
+    <div class="hub-qr-backdrop" id="hub-qr-backdrop"></div>
+    <div class="hub-qr-window">
+      <button type="button" class="support-close-btn" id="close-hub-qr-btn" aria-label="Cerrar Pase Maestro">✕</button>
+      <div class="support-badge-top">
+        <span>◈</span> PASE DIGITAL MAESTRO <span>◈</span>
+      </div>
+      <h2 class="support-title" id="hub-qr-modal-title">Compartir TuSuperCard</h2>
+      <p class="support-lead" id="hub-qr-subtitle">
+        Escaneá este código QR para abrir el Hub completo en cualquier teléfono o compartí tu enlace vivo instantáneo sin necesidad de servidor.
+      </p>
+
+      <div class="hub-master-qr-plate">
+        <div id="hub-master-qr-box" class="hub-master-qr-svg"></div>
+      </div>
+
+      <div class="hub-share-mode-row">
+        <label class="hub-share-toggle-label">
+          <input type="checkbox" id="hub-include-custom-state" checked>
+          <span>Incluir mis tarjetas personalizadas en el enlace (<code>#hub</code> sin servidor)</span>
+        </label>
+      </div>
+
+      <div class="hub-qr-actions-grid">
+        <button type="button" id="copy-live-hub-btn" class="mystic-btn primary-gold" style="width: 100%; justify-content: center;">
+          <span class="btn-sigil">🔗</span> Copiar Enlace Vivo del Hub
+        </button>
+        <div class="hub-qr-secondary-row">
+          <button type="button" id="share-live-hub-btn" class="tool-btn">📤 Compartir</button>
+          <button type="button" id="download-master-png-btn" class="tool-btn">📥 Pase PNG</button>
+          <button type="button" id="modal-vcard-btn" class="tool-btn">👤 Contacto .vcf</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Panel de Control y Personalización -->
   <div id="altar-modal" class="altar-modal-wrap" aria-modal="true" role="dialog">
     <div class="altar-backdrop" id="altar-backdrop"></div>
     <div class="altar-window">
       <!-- Encabezado del Panel -->
       <div class="altar-header">
         <div class="altar-title-wrap">
-          <h2>✦ Panel de Gestión & Personalización</h2>
-          <p>Edita tus tarjetas, modifica tu perfil profesional o descarga la configuración para publicar en GitHub Pages.</p>
+          <h2>✦ Panel de Gestión &amp; Personalización</h2>
+          <p>Editá tus tarjetas, reordená tu baraja, generá un enlace vivo instantáneo o exportá para GitHub Pages.</p>
         </div>
-        <button class="altar-close-btn" id="close-altar-btn" title="Cerrar panel">✕</button>
+        <button type="button" class="altar-close-btn" id="close-altar-btn" title="Cerrar panel">✕</button>
       </div>
 
       <!-- Pestañas del Panel -->
       <div class="altar-tabs-nav">
-        <button class="altar-tab-btn active" data-tab="cards">
+        <button type="button" class="altar-tab-btn active" data-tab="cards">
           <span>🎴</span> Tarjetas de Enlaces
         </button>
-        <button class="altar-tab-btn" data-tab="profile">
+        <button type="button" class="altar-tab-btn" data-tab="profile">
           <span>👤</span> Perfil Profesional
         </button>
-        <button class="altar-tab-btn" data-tab="export">
-          <span>🚀</span> Publicación & Respaldo
+        <button type="button" class="altar-tab-btn" data-tab="export">
+          <span>🚀</span> Compartir &amp; Publicar
         </button>
       </div>
 
@@ -167,12 +239,24 @@
             <div class="altar-cards-scroll" id="altar-cards-list"></div>
           </div>
 
-          <!-- Columna Derecha: Formulario de Nueva / Edición -->
+          <!-- Columna Derecha: Formulario con Asistente de Protocolos Inteligentes -->
           <div class="altar-section" id="altar-form-section">
             <div class="altar-section-title">
               <span>✎</span> <span id="altar-form-mode-title">Agregar o Editar Tarjeta</span>
-              <button id="new-card-btn" class="tool-btn" style="margin-left: auto;">+ Nueva Tarjeta</button>
+              <button type="button" id="new-card-btn" class="tool-btn" style="margin-left: auto;">+ Nueva Tarjeta</button>
             </div>
+
+            <!-- Asistente Rápido de Protocolo -->
+            <div class="protocol-presets-bar" aria-label="Asistente de tipo de tarjeta">
+              <button type="button" class="protocol-chip active" data-proto="web">🌐 Web</button>
+              <button type="button" class="protocol-chip" data-proto="whatsapp">💬 WhatsApp</button>
+              <button type="button" class="protocol-chip" data-proto="alias">💳 Alias / CBU</button>
+              <button type="button" class="protocol-chip" data-proto="wifi">📶 Wi-Fi QR</button>
+              <button type="button" class="protocol-chip" data-proto="mailto">✉️ Email</button>
+            </div>
+
+            <!-- Campos Auxiliares Dinámicos del Asistente -->
+            <div id="protocol-helper-box" class="protocol-helper-box hidden"></div>
 
             <form id="altar-card-form" class="altar-form-grid">
               <div class="form-group">
@@ -190,12 +274,12 @@
 
               <div class="form-group">
                 <label for="form-card-archetype">Etiqueta de Tipo (ej: PORTFOLIO)</label>
-                <input type="text" id="form-card-archetype" class="form-input" placeholder="ej: PORTFOLIO, REPOSITORIO" required>
+                <input type="text" id="form-card-archetype" class="form-input" placeholder="ej: PORTFOLIO, ALIAS, WI-FI" required>
               </div>
 
               <div class="form-group">
                 <label for="form-card-category">Categoría</label>
-                <input type="text" id="form-card-category" class="form-input" placeholder="ej: Desarrollo, Social, Contacto" required>
+                <input type="text" id="form-card-category" class="form-input" placeholder="ej: Desarrollo, Finanzas, Contacto" required>
               </div>
 
               <div class="form-group full">
@@ -209,8 +293,8 @@
               </div>
 
               <div class="form-group full">
-                <label for="form-card-url">URL de Destino (para el QR y Enlace Directo)</label>
-                <input type="text" id="form-card-url" class="form-input" placeholder="https://tu-sitio.com o wa.me/..." required>
+                <label for="form-card-url">Destino Inteligente (URL, alias:tu.alias, WIFI:S:..., mailto:...)</label>
+                <input type="text" id="form-card-url" class="form-input" placeholder="https://tu-sitio.com, alias:tu.alias o wa.me/..." required>
               </div>
 
               <div class="form-group">
@@ -222,14 +306,16 @@
                   <option value="whatsapp">WhatsApp</option>
                   <option value="telegram">Telegram</option>
                   <option value="mail">Correo Electrónico</option>
+                  <option value="chalice">Finanzas / Alias / Pagos</option>
+                  <option value="antenna">Wi-Fi / Red</option>
                   <option value="compass">Brújula / Sitio Web</option>
                   <option value="scroll">Documento / CV</option>
                   <option value="hourglass">Agenda / Calendario</option>
                   <option value="feather">Comunidad / X</option>
                   <option value="wave">Chat / Mensajería</option>
-                  <option value="antenna">Wi-Fi / Red</option>
                   <option value="eye">Visual / Portafolio</option>
-                  <option value="chalice">Finanzas / Pagos</option>
+                  <option value="vcard">Contacto / vCard</option>
+                  <option value="qr">Matriz QR</option>
                   <option value="sun">General / Principal</option>
                   <option value="moon">Acceso Directo</option>
                 </select>
@@ -266,7 +352,7 @@
 
             <div class="form-group full">
               <label for="identity-oracle-sub">Subtítulo Profesional / Cargo</label>
-              <input type="text" id="identity-oracle-sub" class="form-input" placeholder="ej: Full Stack Developer & Tech Lead" required>
+              <input type="text" id="identity-oracle-sub" class="form-input" placeholder="ej: Full Stack Developer &amp; Tech Lead" required>
             </div>
 
             <div class="form-group full">
@@ -283,42 +369,56 @@
         </div>
       </div>
 
-      <!-- Panel 3: Despliegue y Respaldo -->
+      <!-- Panel 3: Compartir sin Servidor, GitHub Pages y Respaldo -->
       <div class="altar-tab-panel" id="tab-panel-export">
         <div class="altar-export-guide">
+          <div class="guide-card highlight-live-share">
+            <h3>⚡ Opción A · Compartir al Instante (Sin Servidor ni Git)</h3>
+            <p class="guide-lead">
+              Generá un enlace comprimido <code>#hub=...</code> que empaqueta todo tu perfil y tarjetas directamente en la URL. Ideal para pegar en tu bio de Instagram, WhatsApp o LinkedIn en 1 segundo.
+            </p>
+            <div class="mini-btn-group" style="margin-top: 12px;">
+              <button type="button" id="panel-copy-live-url-btn" class="mystic-btn primary-gold">
+                <span class="btn-sigil">🔗</span> Copiar Mi Enlace Vivo (#hub)
+              </button>
+              <button type="button" id="panel-open-master-qr-btn" class="tool-btn">
+                📲 Ver Mi Pase QR Maestro
+              </button>
+            </div>
+          </div>
+
           <div class="guide-card">
-            <h3>✦ ¿Cómo publicar tu versión en GitHub Pages gratis?</h3>
+            <h3>✦ Opción B · Dominio Propio en GitHub Pages (Gratis)</h3>
             <ol class="guide-steps">
-              <li>Haz un <strong>Fork</strong> o clon de este repositorio en tu cuenta de GitHub.</li>
-              <li>Personaliza tus tarjetas e información profesional en este panel.</li>
-              <li>Haz clic en <strong>"Descargar cards-data.js"</strong> y reemplaza el archivo en la carpeta <code>js/cards-data.js</code>.</li>
-              <li>Haz <code>git commit</code> y <code>git push</code> a tu repositorio.</li>
-              <li>En GitHub, activa <strong>Settings → Pages → Deploy from branch (main)</strong>. Tu Hub profesional estará en línea.</li>
+              <li>Hacé un <strong>Fork</strong> o clon de este repositorio en tu cuenta de GitHub.</li>
+              <li>Personalizá tus tarjetas e información profesional en este panel.</li>
+              <li>Hacé clic en <strong>"Descargar cards-data.js"</strong> y reemplazá <code>js/cards-data.js</code>.</li>
+              <li>Hacé <code>git commit</code> y <code>git push</code>, y activá <strong>Settings → Pages (branch main)</strong>.</li>
             </ol>
           </div>
 
           <div class="export-actions-grid">
             <div class="export-box">
-              <h4>📦 Exportar Archivo de Configuración</h4>
-              <p>Descarga el archivo JavaScript estructurado para desplegarlo directamente en tu repositorio.</p>
-              <button id="export-config-btn" class="mystic-btn primary-gold">
+              <h4>📦 Exportar Archivo para GitHub</h4>
+              <p>Descarga <code>cards-data.js</code> completo y autoportante listo para tu repositorio.</p>
+              <button type="button" id="export-config-btn" class="mystic-btn primary-gold">
                 <span class="btn-sigil">📥</span> Descargar cards-data.js
               </button>
             </div>
 
             <div class="export-box">
-              <h4>📋 Respaldo en JSON</h4>
-              <p>Guarda o transfiere tu configuración completa en formato JSON para sincronizarla en otros equipos.</p>
+              <h4>📋 Respaldo Portátil en JSON</h4>
+              <p>Guardá o transferí tu configuración completa en JSON entre dispositivos.</p>
               <div class="mini-btn-group">
-                <button id="copy-json-btn" class="tool-btn">Copiar JSON</button>
-                <button id="import-json-btn" class="tool-btn">Importar JSON</button>
+                <button type="button" id="copy-json-btn" class="tool-btn">Copiar JSON</button>
+                <button type="button" id="import-json-btn" class="tool-btn">Importar JSON</button>
               </div>
             </div>
 
             <div class="export-box danger-box">
               <h4>⚠️ Restaurar Valores Predeterminados</h4>
-              <p>Restablece las tarjetas y configuración a los valores iniciales de fábrica.</p>
-              <button id="reset-defaults-btn" class="tool-btn danger">Restablecer Originales</button>
+              <p>Restablece las tarjetas y perfil a los valores iniciales de fábrica.</p>
+              <button type="button" id="reset-defaults-btn" class="tool-btn danger">Restablecer Originales</button>
             </div>
           </div>
         </div>
@@ -327,25 +427,29 @@
       <!-- Pie del Panel -->
       <div class="altar-footer">
         <div class="altar-footer-note">
-          <span>✦ Todos los cambios se guardan automáticamente en tu navegador.</span>
+          <span>✦ Todos los cambios se guardan localmente en tu dispositivo con privacidad total.</span>
         </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Widget Flotante en la Esquina: Apoyar la Herramienta (Alias: el.mistico) -->
   <div id="support-corner-widget" class="support-corner-widget" aria-label="Valorar y apoyar">
-    <button id="open-support-btn" class="support-trigger-btn" title="Valorar y apoyar la herramienta (Alias: el.mistico)" aria-label="Valorar y apoyar TuSuperCard">
+    <button type="button" id="open-support-btn" class="support-trigger-btn" title="Valorar y apoyar la herramienta (Alias: el.mistico)" aria-label="Valorar y apoyar TuSuperCard">
       <span class="support-trigger-glow"></span>
       <span class="support-trigger-icon">☕</span>
       <span class="support-trigger-text">Apoyar · <strong class="support-alias-tag">el.mistico</strong></span>
     </button>
   </div>
 
-  <!-- Modal: Valorar y Apoyar TuSuperCard -->
+  <!-- Modal 4: Valorar y Apoyar TuSuperCard -->
   <div id="support-modal" class="support-modal-wrap" aria-modal="true" role="dialog">
     <div class="support-backdrop" id="support-backdrop"></div>
     <div class="support-window">
-      <button class="support-close-btn" id="close-support-btn" aria-label="Cerrar ventana">✕</button>
-      
+      <button type="button" class="support-close-btn" id="close-support-btn" aria-label="Cerrar ventana">✕</button>
+
       <div class="support-badge-top">
-        <span>✦</span> VALORACIÓN & COMUNIDAD <span>✦</span>
+        <span>✦</span> VALORACIÓN &amp; COMUNIDAD <span>✦</span>
       </div>
 
       <h2 class="support-title">Apoyar a TuSuperCard</h2>
@@ -360,7 +464,7 @@
         </div>
         <div class="support-alias-interactive">
           <code class="support-alias-value" id="support-alias-val">el.mistico</code>
-          <button id="support-copy-alias-btn" class="support-copy-action-btn" title="Copiar alias el.mistico">
+          <button type="button" id="support-copy-alias-btn" class="support-copy-action-btn" title="Copiar alias el.mistico">
             <span class="copy-icon">📋</span>
             <span class="copy-label">Copiar Alias</span>
           </button>
@@ -374,7 +478,7 @@
         <div class="support-reason-card">
           <span class="reason-icon">🚀</span>
           <div class="reason-text">
-            <strong>Mantenimiento & Nuevas Físicas 3D</strong>
+            <strong>Mantenimiento &amp; Nuevas Físicas 3D</strong>
             <small>Permite seguir refinando animaciones, soporte PWA y exportación en alta calidad.</small>
           </div>
         </div>
@@ -388,7 +492,7 @@
       </div>
 
       <div class="support-modal-footer">
-        <button id="support-confirm-copy" class="mystic-btn primary-gold" style="width: 100%; justify-content: center;">
+        <button type="button" id="support-confirm-copy" class="mystic-btn primary-gold" style="width: 100%; justify-content: center;">
           <span class="btn-sigil">✓</span> Copiar Alias "el.mistico"
         </button>
       </div>
@@ -396,12 +500,12 @@
   </div>
 
   <!-- Scripts Esenciales (Orden de Carga) -->
-  <script src="js/qrcode.min.js?v=2.0"></script>
-  <script src="js/cards-data.js?v=2.0"></script>
-  <script src="js/audio.js?v=2.0"></script>
-  <script src="js/celestial-canvas.js?v=2.0"></script>
-  <script src="js/sigils.js?v=2.0"></script>
-  <script src="js/deck-engine.js?v=2.0"></script>
-  <script src="js/app.js?v=2.0"></script>
+  <script src="js/qrcode.min.js?v=3.0"></script>
+  <script src="js/cards-data.js?v=3.0"></script>
+  <script src="js/audio.js?v=3.0"></script>
+  <script src="js/celestial-canvas.js?v=3.0"></script>
+  <script src="js/sigils.js?v=3.0"></script>
+  <script src="js/deck-engine.js?v=3.0"></script>
+  <script src="js/app.js?v=3.0"></script>
 </body>
 </html>

@@ -1,161 +1,94 @@
-# ◈ TuSuperCard · Smart Digital Business Cards & QR Showcase ◈
+# ◈ TuSuperCard · Smart Digital Business Cards & Instant QR Hub ◈
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Pure Vanilla JS](https://img.shields.io/badge/Stack-Vanilla%20HTML%20%7C%20CSS%20%7C%20JS-blue)](https://developer.mozilla.org/es/docs/Web/JavaScript)
-[![GitHub Pages Ready](https://img.shields.io/badge/Deploy-GitHub%20Pages%20Ready-success)](https://pages.github.com/)
-[![Web Audio API](https://img.shields.io/badge/Audio-Native%20Web%20Audio-informational)](#-4-sistema-de-audio-nativo-y-háptico)
+[![Zero Backend Share](https://img.shields.io/badge/Share-Stateless%20%23hub%20URL-0ea5e9)](#-2-enlaces-vivos-sin-servidor-hub-y-pase-qr-maestro)
+[![PWA Ready](https://img.shields.io/badge/PWA-Installable-10b981)](manifest.webmanifest)
 
-> *"Tu tarjeta de presentación digital interactiva: comparte proyectos, perfiles profesionales, repositorios y canales de contacto directo con físicas 3D y códigos QR instantáneos."*
+> *"Tu tarjeta de presentación digital interactiva de próxima generación: compartí proyectos, perfiles, Wi-Fi automático, alias bancarios, contacto nativo `.vcf` y códigos QR con físicas 3D, sin servidores ni suscripciones."*
 
 ![TuSuperCard Preview](assets/og-preview.jpg)
 
-**TuSuperCard** es una plataforma web moderna, rápida y profesional para centralizar todos tus enlaces de contacto, perfiles de desarrollo y portafolio en un formato de **tarjetas inteligentes interactivas en 3D**.
+**TuSuperCard** transforma la clásica lista plana de enlaces en una **baraja física interactiva en 3D** con protocolos inteligentes, exportación ejecutiva en alta definición y enlaces compartibles comprimidos directamente en la URL (`#hub=...`).
 
 ---
 
-## 🌟 Características Destacadas
+## 🌟 Innovaciones Principales
 
-### 🎴 1. Tarjetas Interactivas con Físicas 3D
-- **Baraja Apilada Dinámica**: Las tarjetas se presentan en un mazo físico en 3D con sensación de profundidad, sombras realistas y rotaciones naturales.
-- **Modo Selección Aleatoria o Secuencial**: Navega tarjeta por tarjeta con transiciones fluidas de giro en 3D.
-- **Efecto Abanico Expandido**: Despliega todas las tarjetas de la sección en un abanico radial para seleccionar cualquier enlace directamente.
-- **Brillo y Reflejo Dinámico**: Efecto holográfico interactivo que reacciona suavemente al cursor del ratón o inclinación en dispositivos móviles.
-- **Soporte Táctil Completo**: Desliza (swipe) a la izquierda o derecha en smartphones para navegar rápidamente.
+### 🎴 1. Físicas 3D Reales y Ergonomía Móvil
+- **Apertura Física 3D**: Animación de reparto y giro realista desde el dorso metálico hacia el frente con reflejo holográfico reactivo al cursor.
+- **Orden Determinista + Modo Azar**: Clic en la baraja abre siempre tu tarjeta insignia (`01`), mientras el botón **🎲 Al Azar** descubre tarjetas sin repeticiones consecutivas.
+- **Barra de Progreso & Modo Zoom QR (`🔆 Ampliar QR`)**: Indicador de posición interactivo (`01 / 06`) y placa QR ampliada de máximo contraste para escaneo a distancia o en salas con poca luz.
+- **Carrusel Táctil & Swipe**: En pantallas móviles el abanico se adapta automáticamente a un carrusel horizontal con `scroll-snap` y gestos `swipe`.
 
-### 🌐 / ⚡ 2. Organización Dual de Secciones
-- **Perfil Público**: Enlaces profesionales y de divulgación — Portafolio, GitHub Oficial, LinkedIn, Currículum / Resume, X / Twitter y Laboratorio Visual.
-- **Contacto Directo**: Canales de comunicación directa y accesos inmediatos — WhatsApp Business, Calendly para reuniones, Telegram directo, Correo Corporativo, Enlace de Pagos / Finanzas y Credenciales Wi-Fi de Oficina.
+### 🔗 2. Enlaces Vivos sin Servidor (`#hub=...`) y Pase QR Maestro
+- **Compartir sin Git ni Backend**: Personalizá tu perfil y tarjetas desde el navegador y generá en 1 clic un **Enlace Vivo (`#hub=...`)** comprimido con `Deflate + Base64URL` que viaja 100% en el fragmento de la URL (privacidad total, cero bases de datos).
+- **Modo Visitante Aislado**: Quien abre tu enlace `#hub=...` explora tu SuperCard sin sobrescribir sus propios datos locales, con opción de guardar tu contacto o usar tu estructura como plantilla.
+- **Pase QR Maestro**: Modal dedicado en la portada para mostrar el QR de todo tu Hub o descargarlo en PNG.
 
-### 📋 3. Catálogo Rápido con Buscador y Filtros
-- Conmuta a la vista **Catálogo Rápido** para ver todas las tarjetas organizadas en una cuadrícula moderna y responsiva.
-- **Buscador en Tiempo Real**: Filtra instantáneamente por título, tipo, descripción o enlace URL.
-- **Filtros por Categoría**: Píldoras interactivas para segmentar por `Desarrollo`, `Social`, `Contacto`, `Agenda`, `Finanzas`, etc.
+### 🧠 3. Motor de Protocolos Inteligentes & Contacto Nativo (`vCard .vcf`)
+- **Guardar Contacto (`.vcf` vCard 3.0)**: Botón directo en portada que sintetiza nombre, rol, biografía, teléfono/WhatsApp, correo y enlaces web en una tarjeta `.vcf` compatible nativamente con la agenda de iOS y Android.
+- **Tarjetas `WIFI:` Automáticas**: Conecta teléfonos al Wi-Fi al escanear el QR y ofrece botón directo **🔑 Copiar Clave Wi-Fi** en pantalla (sin abrir pestañas rotas).
+- **Tarjetas `ALIAS:` / `CBU` / `CVU`**: Soporte nativo para billeteras virtuales y bancos con copia instantánea en 1 toque.
+- **Asistente Integrado en el Editor**: Generadores visuales para **Web**, **WhatsApp con mensaje**, **Alias/CBU**, **Wi-Fi QR** y **Email**, además de reordenamiento en vivo (`↑` / `↓`).
 
-### 🔔 4. Sistema de Audio Nativo y Háptico
-- Diseñado con retroalimentación sonora sutil, moderna y profesional (Web Audio API):
-  - Clic háptico suave al seleccionar tarjetas.
-  - Tono suave de transición al girar y consultar el reverso con el código QR.
-  - Chime moderno de confirmación al copiar o compartir enlaces.
-- **Sin archivos de audio externos**: Generación de frecuencias puras 100% offline sin peticiones de red.
-- Opción de silenciar accesible en la barra superior con persistencia en `localStorage`.
-
-### ⚙ 5. Panel de Gestión & Personalización Integrado
-- **Pestaña Tarjetas de Enlaces**: Agrega nuevas tarjetas o modifica existentes (título, etiqueta, código numeral, categoría, ícono vectorial, color y URL).
-- **Pestaña Perfil Profesional**: Actualiza el nombre del titular, título del hub, cargo/subtítulo y descripción profesional en tiempo real.
-- **Pestaña Publicación & Respaldo**: Descarga el archivo `cards-data.js` listo para actualizar tu repositorio de GitHub, copia/importa la configuración completa en JSON o restablece los valores originales.
-
-### 📥 6. Descarga de Tarjetas Profesionales en PNG de Alta Resolución
-- Al pulsar **"Descargar QR"**, el motor genera en el navegador mediante HTML5 Canvas una **tarjeta de presentación ejecutiva de 640x940px** lista para imprimir o compartir:
-  - Diseño ejecutivo en azul cobalto y pizarra oscura.
-  - Código y tipo de tarjeta con tipografía moderna Plus Jakarta Sans.
-  - Código QR generado con corrección de errores nivel H y compatibilidad UTF-8 completa.
-  - URL legible y formateada.
-  - Lista para imprimir en formato tarjeta de visita, stickers o compartir en redes.
-
-### ⌨ 7. Accesibilidad y Atajos de Teclado
-- <kbd>←</kbd> / <kbd>→</kbd> : Pasar a la tarjeta anterior o siguiente.
-- <kbd>Espacio</kbd> : Girar la tarjeta para ver el reverso con el código QR.
-- <kbd>Enter</kbd> : Abrir el enlace directo en una nueva pestaña.
-- <kbd>Escape</kbd> : Regresar a la vista principal o cerrar el panel de control.
+### 🔍 4. Búsqueda Transversal Instantánea (`/`, `Ctrl+K`) y Audio Háptico
+- **Spotlight Transversal**: Presioná <kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>K</kbd> desde cualquier vista para filtrar instantáneamente entre **Perfil Público** y **Contacto Directo** a la vez.
+- **Atajos Numéricos**: Presioná <kbd>1</kbd>–<kbd>9</kbd> para abrir directamente esa tarjeta, <kbd>←</kbd>/<kbd>→</kbd> para navegar, <kbd>Espacio</kbd> para girar en 3D y <kbd>Z</kbd> para ampliar el QR.
+- **Audio Háptico Web Audio API**: Micro-sonidos sintetizados 100% offline sin archivos `.mp3` externos.
 
 ---
 
-## 🚀 Despliegue en GitHub Pages (Gratis en 3 Minutos)
+## 🚀 Cómo Publicar o Compartir tu TuSuperCard
 
-El repositorio incluye un archivo `.nojekyll` para asegurar compatibilidad total con GitHub Pages:
+### Vía Instantánea (30 segundos, sin cuenta de GitHub)
+1. Abrí la aplicación y pulsá **Panel de Control** → editá tus tarjetas y tu **Perfil Profesional**.
+2. Abrí **QR Maestro · Compartir Hub** (o la pestaña **Compartir & Publicar**) y pulsá **Copiar Enlace Vivo del Hub**.
+3. Pegá ese enlace en tu bio de Instagram, LinkedIn o WhatsApp.
 
-1. **Haz un Fork** o clona este repositorio en tu cuenta:
+### Vía Dominio Propio en GitHub Pages (Gratis)
+1. Hacé un **Fork** o cloná este repositorio:
    ```bash
    git clone https://github.com/maximoGs/TuSuperCardWeb.git
    ```
-2. **Personaliza tus datos**:
-   - Abre `index.html` en tu navegador.
-   - Pulsa en **"Panel de Control"** (arriba a la derecha).
-   - Edita tu información profesional y personaliza tus enlaces y tarjetas.
-   - En la pestaña **"Publicación & Respaldo"**, haz clic en **"Descargar cards-data.js"**.
-   - Reemplaza el archivo descargado en tu carpeta `js/cards-data.js`.
-3. **Sube tus cambios a GitHub**:
+2. Personalizá tus datos en el **Panel de Control** → pestaña **Compartir & Publicar** → **Descargar `cards-data.js`**.
+3. Reemplazá `js/cards-data.js` en tu repositorio y subí los cambios:
    ```bash
    git add .
    git commit -m "feat: personalizar perfil y tarjetas profesionales"
    git push origin main
    ```
-4. **Activa GitHub Pages**:
-   - En GitHub, dirígete a **Settings → Pages**.
-   - En **Branch**, selecciona `main` y el directorio `/ (root)`.
-   - Haz clic en **Save**. En 1 minuto tendrás tu Hub profesional en línea:
-     `https://tu-usuario.github.io/TuSuperCardWeb/`
+4. Activá **Settings → Pages → Branch: `main` (`/ root`)**.
 
 ---
 
-## 💻 Ejecución Local
+## 📁 Arquitectura del Proyecto
 
-No requiere Node.js, compiladores ni procesos de build complejos:
-
-### Opción 1: Con cualquier navegador
-Simplemente abre `index.html` en tu navegador web.
-
-### Opción 2: Con servidor local de desarrollo
-Si tienes Node.js instalado:
-```bash
-# Iniciar servidor local en el puerto 3000
-npm start
-# O alternativamente:
-npm run dev
-```
-
----
-
-## 📁 Estructura del Proyecto
-
-```
+```text
 TuSuperCardWeb/
-├── .nojekyll                 # Configuración de bypass para GitHub Pages
-├── index.html                # Estructura semántica, accesibilidad y modales
-├── package.json              # Metadatos del proyecto y scripts
-├── README.md                 # Documentación técnica y guía de uso
-├── assets/                   # Recursos gráficos e imágenes
-│   ├── favicon.svg           # Ícono vectorial de tarjeta inteligente
-│   └── og-preview.jpg        # Vista previa para Open Graph y redes sociales
+├── .nojekyll                 # Bypass directo de assets para GitHub Pages
+├── _headers                  # Cabeceras de seguridad CSP, HSTS y anti-sniffing
+├── manifest.webmanifest      # Manifiesto PWA instalable en iOS y Android
+├── index.html                # Estructura semántica, Pase Maestro, Editor y modales
+├── package.json              # Metadatos y servidor local rápido
+├── assets/
+│   ├── favicon.svg           # Ícono vectorial de tarjeta inteligente con chip y QR
+│   └── og-preview.jpg        # Imagen Open Graph para vista previa en redes
 ├── css/
-│   ├── style.css             # Sistema de diseño, tokens de color y layout
-│   └── animations.css        # Animaciones de física 3D, hover y transiciones
+│   ├── style.css             # Sistema de diseño ejecutivo, responsive y safe-areas
+│   └── animations.css        # Keyframes y auras cromáticas
 └── js/
-    ├── qrcode.min.js         # Motor de generación de códigos QR
-    ├── cards-data.js         # Base de datos predeterminada y gestor de persistencia
-    ├── sigils.js             # Biblioteca de íconos vectoriales SVG optimizados
-    ├── celestial-canvas.js   # Fondo digital con partículas y retícula interactiva
-    ├── audio.js              # Efectos de audio hápticos con Web Audio API
-    ├── deck-engine.js        # Motor de tarjetas 3D, abanico, catálogo y exportación PNG
-    └── app.js                # Controlador principal y gestión del panel de configuración
-```
-
----
-
-## 🎨 Personalización en Código (`js/cards-data.js`)
-
-También puedes editar las tarjetas directamente en el código fuente:
-
-```javascript
-{
-  id: "pub-1",
-  deck: "public",             // 'public' (Perfil Público) o 'personal' (Contacto Directo)
-  numeral: "01",              // Código identificador
-  archetype: "PORTFOLIO",     // Etiqueta de la tarjeta
-  title: "Sitio Web & Proyectos", // Título principal
-  destination: "Casos de estudio, arquitectura y desarrollos", // Descripción
-  url: "https://github.com/maximoGs", // Enlace y destino del QR
-  category: "Proyectos",      // Categoría para el buscador
-  accentColor: "#3b82f6",     // Color de acento
-  sigil: "code",              // code, github, linkedin, whatsapp, telegram, mail, compass, scroll, hourglass, feather, wave, antenna, eye, chalice
-  glowType: "sapphire"        // sapphire, emerald, gold, ruby, amethyst, crystal
-}
+    ├── qrcode.min.js         # Generador QR vectorial offline
+    ├── cards-data.js         # Datos base, SmartProtocolEngine, vCard y HubShareCodec
+    ├── sigils.js             # Biblioteca de íconos vectoriales SVG
+    ├── celestial-canvas.js   # Red de partículas reactiva con soporte reduced-motion
+    ├── audio.js              # Sintetizador háptico nativo (Web Audio API)
+    ├── deck-engine.js        # Motor 3D, carrusel móvil, zoom QR y exportador PNG HD
+    └── app.js                # Controlador principal, asistente de protocolos y estado
 ```
 
 ---
 
 ## 📜 Licencia
 
-Distribuido bajo la **Licencia MIT**. Siéntete libre de utilizar, adaptar y compartir tu propio Hub profesional.
-
-Creado por [Máximo](https://github.com/maximoGs)
+Distribuido bajo la **Licencia MIT**. Creado por [Máximo](https://github.com/maximoGs).

@@ -1,0 +1,21 @@
+{
+  "name": "TuSuperCard · Smart Digital Business Cards & QR Hub",
+  "short_name": "TuSuperCard",
+  "description": "Tarjeta de presentación digital interactiva en 3D con códigos QR inteligentes, vCard (.vcf) y enlaces compartibles sin servidor.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "lang": "es-AR",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

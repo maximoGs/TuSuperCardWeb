@@ -1,7 +1,7 @@
 {
   "name": "tusupercardweb",
-  "version": "1.1.0",
-  "description": "TuSuperCard · Tarjeta Digital Inteligente y Hub de Conexiones QR Interactivas en 3D",
+  "version": "2.0.0",
+  "description": "TuSuperCard · Tarjeta Digital Inteligente 3D, Enlaces Vivos sin Servidor (#hub), vCard (.vcf) y Protocolos QR",
   "scripts": {
     "start": "npx -y serve . -l 3000",
     "dev": "npx -y serve . -l 3000"
@@ -10,6 +10,8 @@
     "digital-business-card",
     "smart-card",
     "qr-code",
+    "vcard",
+    "wifi-qr",
     "portfolio",
     "links-hub",
     "3d-cards",

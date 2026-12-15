@@ -67,7 +67,7 @@ class SmartCardAudioSystem {
 
       osc.start(now);
       osc.stop(now + 0.09);
-    } catch (e) {
+    } catch (_e) {
       // Audio fallback silencioso
     }
   }
@@ -96,7 +96,7 @@ class SmartCardAudioSystem {
 
       osc.start(now);
       osc.stop(now + 0.13);
-    } catch (e) {
+    } catch (_e) {
       // Audio fallback silencioso
     }
   }
@@ -125,7 +125,7 @@ class SmartCardAudioSystem {
 
       osc.start(now);
       osc.stop(now + 0.1);
-    } catch (e) {
+    } catch (_e) {
       // Audio fallback silencioso
     }
   }
@@ -156,7 +156,7 @@ class SmartCardAudioSystem {
         osc.start(now + i * 0.025);
         osc.stop(now + i * 0.025 + 0.25);
       });
-    } catch (e) {
+    } catch (_e) {
       // Audio fallback silencioso
     }
   }
